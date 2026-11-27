@@ -1,163 +1,114 @@
-# Excluvio E-commerce Platform
+# Excluvio
 
-Excluvio is a full-stack e-commerce application built with the Next.js App Router. It features a complete shopping experience, including user authentication, product browsing and filtering, a shopping cart, wishlists, and a secure checkout process powered by Stripe. The backend is built with Next.js API Routes and interacts with a MongoDB database via Prisma.
+A full-stack online store built with Next.js. Excluvio brings product discovery, account management, shopping carts, wishlists, and Stripe-powered checkout together in one responsive storefront.
 
-## Key Features
+## Project preview
 
-- **Modern Frontend:** Built with Next.js 15+ (App Router) and React 19.
-- **Complete E-commerce Flow:** Browse products, add items to a cart and wishlist, and complete purchases through a secure checkout.
-- **User Authentication:** Secure sign-up, login, and session management using NextAuth.js.
-- **Product Catalog & Filtering:**
-  - Dynamic product listing, detail pages, and related item suggestions.
-  - Advanced filtering by category and price range.
-  - Full-text search functionality across the product catalog.
-- **Advanced Shopping Cart:**
-  - Client-side cart management for guests using Zustand for a fast UX.
-  - Automatic server-side cart synchronization for authenticated users.
-  - Seamless merging of guest and user carts upon login.
-- **Secure Payments:** Integration with Stripe Elements for handling payments, including a custom-built checkout form that supports saved billing details.
-- **User Profile Management:**
-  - Dedicated user dashboard to view account details.
-  * Comprehensive order history tracking.
-  - Securely change account passwords.
-- **Robust Backend:**
-  - Backend logic and API endpoints are built using Next.js API Routes.
-  - Utilizes MongoDB for data storage with Prisma as a type-safe ORM.
+The catalog image below shows the real storefront UI with representative sample products. The other images are captured from the running app.
 
-## Technology Stack
+### Product catalog
 
-| Frontend                                                                | Backend                                                   |
-| ----------------------------------------------------------------------- | --------------------------------------------------------- |
-| [Next.js](https://nextjs.org/) (App Router)                             | [Node.js](https://nodejs.org/)                            |
-| [TypeScript](https://www.typescriptlang.org/)                           | Next.js API Routes                                        |
-| [Ant Design](https://ant.design/)                                       | [MongoDB](https://www.mongodb.com/)                       |
-| [Tailwind CSS](https://tailwindcss.com/)                                | [Prisma](https://www.prisma.io/)                          |
-| [Zustand](https://zustand-demo.pmnd.rs/) (Client-side State)            | [NextAuth.js](https://next-auth.js.org/) (Authentication) |
-| [TanStack Query](https://tanstack.com/query/latest) (Server-side State) | [Stripe](https://stripe.com/) (Payments)                  |
+![Excluvio product catalog with category and price filters](docs/screenshots/catalog.png)
 
-## Getting Started
+### Create an account
 
-Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
+![Excluvio sign-up page](docs/screenshots/signup.png)
 
-### Prerequisites
+### About page
 
-- Node.js (v18 or later)
-- npm, yarn, or pnpm
-- A MongoDB database instance
-- A Stripe account for payment processing
+![Excluvio about page](docs/screenshots/about.png)
 
-### Installation & Setup
+## Features
 
-1.  **Clone the repository:**
+- **Product discovery:** Browse product cards and detail pages, search by product name, and filter by category or price range.
+- **Cart for guests and members:** Guests can shop immediately. Their cart is stored client-side; signed-in customers use a database-backed cart. Guest items are merged into the account after login.
+- **Wishlists:** Save products for later and manage a personal wishlist.
+- **Accounts:** Register, sign in, update account details, change passwords, and review previous orders.
+- **Checkout and payments:** Enter billing details, review the order total, and complete payment through Stripe Elements.
+- **Responsive storefront:** Browse the store across desktop and mobile layouts.
 
-    ```bash
-    git clone https://github.com/ahmedhany23/excluvio.git
-    cd excluvio
-    ```
+## Technology
 
-2.  **Install dependencies:**
+| Area | Tools |
+| --- | --- |
+| Frontend | Next.js App Router, React, TypeScript |
+| UI | Tailwind CSS, Ant Design |
+| Client state and data | Zustand, TanStack Query |
+| Authentication | NextAuth.js with the Prisma adapter |
+| Data | MongoDB with Prisma |
+| Payments | Stripe Elements and Stripe API |
+| Quality | Jest, React Testing Library, Cypress |
 
-    ```bash
-    npm install
-    ```
+## Getting started
 
-3.  **Set up environment variables:**
-    Create a `.env.local` file in the root of the project and add the following variables. Replace the placeholder values with your actual credentials.
+### Requirements
 
-    ```env
-    # Prisma / MongoDB
-    DATABASE_URL="mongodb+srv://<user>:<password>@<cluster>/<database_name>"
+- Node.js 20.9 or newer
+- npm
+- A MongoDB database
+- Stripe API keys for checkout
 
-    # NextAuth.js
-    # Generate a secret using: openssl rand -base64 32
-    NEXTAUTH_SECRET="your_nextauth_secret"
-    NEXTAUTH_URL="http://localhost:3000"
+### Set up locally
 
-    # Stripe
-    STRIPE_SECRET_KEY="sk_test_..."
-    NEXT_PUBLIC_STRIPE_PUBLIC_KEY="pk_test_..."
-    ```
+1. Install dependencies:
 
-4.  **Generate the Prisma Client:**
-    This command reads your `prisma/schema.prisma` file and generates the type-safe Prisma Client.
+   ```bash
+   npm install
+   ```
 
-    ```bash
-    npx prisma generate
-    ```
+2. Create a `.env.local` file in the project root:
 
-5.  **Run the development server:**
+   ```env
+   DATABASE_URL="mongodb+srv://<user>:<password>@<cluster>/<database>"
+   NEXTAUTH_SECRET="<generated-secret>"
+   NEXTAUTH_URL="http://localhost:3000"
+   STRIPE_SECRET_KEY="sk_test_..."
+   NEXT_PUBLIC_STRIPE_PUBLIC_KEY="pk_test_..."
+   ```
 
-    ```bash
-    npm run dev
-    ```
+   Use your MongoDB connection string and Stripe test keys. Generate a NextAuth secret with `openssl rand -base64 32`.
 
-6.  Open your browser and navigate to `http://localhost:3000`.
+3. Generate the Prisma client:
 
-## Project Structure
+   ```bash
+   npx prisma generate
+   ```
 
-The project follows a feature-sliced architecture within the Next.js App Router paradigm, promoting scalability and maintainability.
-
-````
-/
-├── app/                  # Next.js App Router
-│   ├── (auth)/             # Authentication pages (login, signup)
-│   ├── (pages)/            # Core application pages (cart, products, profile)
-│   ├── api/                # Backend API routes for all server-side logic
-│   ├── layout.tsx          # Root layout
-│   └── page.tsx            # Home page
-├── components/           # Reusable, generic UI components (ProductCard, Footer, etc.)
-├── features/             # Feature-sliced modules (cart, checkout, home)
-├── hooks/                # Custom React hooks for data-fetching and logic
-├── lib/                  # Helper functions and utilities
-├── prisma/               # Prisma schema, migrations, and client
-├── providers/            # Application-wide context providers (React Query, Auth)
-└── public/               # Static assets (images, icons)
-
-
-## Testing
-
-The project uses Jest and React Testing Library for component tests, and Cypress for browser-based end-to-end tests.
-
-### Tools
-
-- Jest
-- React Testing Library
-- @testing-library/user-event
-- Cypress
-
-### Jest Tests
-
-```bash
-npm run test
-```
-
-### Cypress E2E Tests
-
-Cypress specs are in `cypress/e2e/`. They cover authentication, product search, catalog filtering, cart actions, and checkout page navigation.
-
-1. Configure the required `.env.local` values described in [Getting Started](#installation--setup). A working database with products and the demo login account is needed for the authenticated and catalog flows.
-2. Start the Next.js app in one terminal:
+4. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-3. In another terminal, run the full E2E suite:
+5. Open [http://localhost:3000](http://localhost:3000).
 
-   ```bash
-   npx cypress run
-   ```
+The storefront reads products from MongoDB. Add product records to the database to populate the catalog. Checkout also requires valid Stripe keys.
 
-   To open the Cypress interactive runner instead, use:
+## Project layout
 
-   ```bash
-   npx cypress open
-   ```
+```text
+app/          Pages, layouts, and API route handlers
+components/   Shared layout and UI components
+features/     Product, cart, checkout, account, and other feature modules
+hooks/        Reusable client-side hooks
+lib/          Shared utilities and Prisma client
+prisma/       MongoDB data models
+providers/    App-wide authentication and query providers
+public/       Product imagery, icons, and static assets
+```
 
-   To run one spec, pass its path, for example:
+Feature code is grouped by domain under `features/`, while `app/` handles routing and server endpoints.
 
-   ```bash
-   npx cypress run --spec cypress/e2e/cart.cy.js
-   ```
+## Useful commands
 
-Cypress uses `http://localhost:3000` as its `baseUrl`, configured in `cypress.config.js`. The current checkout E2E flow checks authenticated checkout and the payment success page navigation; it does not submit a real Stripe payment.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Generate Prisma client and create a production build |
+| `npm run start` | Run the production build |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run Jest tests |
+| `npx cypress open` | Open Cypress for browser testing |
+| `npx cypress run` | Run Cypress tests headlessly |
+
+The Cypress catalog and checkout flows need a MongoDB database containing products and the demo account. The checkout end-to-end flow covers checkout navigation and the success page; it does not submit a real Stripe payment.
